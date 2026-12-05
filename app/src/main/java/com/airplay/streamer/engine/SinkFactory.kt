@@ -9,6 +9,9 @@ import com.airplay.streamer.raop.RaopSink
 /** Which wire protocol to use for a device, and why. */
 enum class Transport { RAOP, AIRPLAY2, UNSUPPORTED }
 
+internal fun Transport.hostFor(device: AirPlayDevice): String =
+    if (this == Transport.RAOP) device.raopHost ?: device.host else device.host
+
 /** AirPlay 2 timing: AUTO = PTP for receivers known to need it, NTP for the rest. */
 enum class ClockMode { AUTO, NTP, PTP }
 
@@ -88,7 +91,7 @@ object SinkFactory {
             device.host, device.port, device.displayName, device.features, senderName, preferPcm,
             device.identity, hapStore, pinProvider, forcePin, usePtp(device, clockMode),
         )
-        Transport.RAOP -> RaopSink(device.host, device.raopPort ?: device.port, device.displayName, device.features, preferPcm, password)
+        Transport.RAOP -> RaopSink(transport.hostFor(device), device.raopPort ?: device.port, device.displayName, device.features, preferPcm, password)
         Transport.UNSUPPORTED -> throw SinkException(SinkError.UNSUPPORTED, "${device.displayName} requires FairPlay, which isn't supported")
     }
 }

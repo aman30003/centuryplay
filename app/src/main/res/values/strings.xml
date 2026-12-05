@@ -1,5 +1,10 @@
 <resources>
-    <string name="app_name">centuryplay</string>
+    <string name="app_name">TheAmanAir</string>
+    <string name="room_address">Room address</string>
+    <string name="room_address_hint">Enter an IPv4 address</string>
+    <string name="room_address_message">Use the controller’s LAN address for this room. AirPlay uses the room’s advertised port (%1$d).</string>
+    <string name="room_address_automatic">Automatic</string>
+    <string name="room_address_group">Apply to all %1$d rooms at this controller address</string>
     <string name="no_speakers_found">searching for speakers…</string>
     <string name="searching_speakers">looking for airplay speakers…</string>
     <string name="searching_hint">make sure your phone and speakers are on the same wi-fi</string>
@@ -19,10 +24,10 @@
     <string name="channel_streaming_desc">shown while audio is streamed to speakers</string>
     <string name="channel_alerts">alerts</string>
     <string name="alert_capture_stopped">streaming stopped: audio capture permission was revoked</string>
-    <string name="alert_need_consent">open centuryplay to allow audio capture</string>
+    <string name="alert_need_consent">open TheAmanAir to allow audio capture</string>
     <string name="alert_shizuku_unresponsive">shizuku isn\'t responding, so screen capture is used instead. force-stop the shizuku app, open it again, then reconnect.</string>
     <string name="alert_auto_stopped">streaming stopped after %d minutes of silence</string>
-    <string name="alert_capture_blocked">%1$s doesn\'t allow other apps to capture its audio. set up shizuku in centuryplay to stream it anyway.</string>
+    <string name="alert_capture_blocked">%1$s doesn\'t allow other apps to capture its audio. set up shizuku in TheAmanAir to stream it anyway.</string>
     <string name="alert_capture_blocked_hard">%1$s blocks audio capture completely (drm), so it can\'t be streamed.</string>
     <string name="sleep_timer_notification">stops at %s (sleep timer)</string>
     <string name="sleep_timer">sleep timer</string>
@@ -50,8 +55,8 @@
     <string name="protocol_airplay1">airplay 1</string>
     <string name="protocol_airplay2">airplay 2</string>
     <string name="capture_permission_denied">audio capture wasn\'t allowed</string>
-    <string name="permission_required">centuryplay needs audio capture permission to stream</string>
-    <string name="route_description">airplay · centuryplay</string>
+    <string name="permission_required">TheAmanAir needs audio capture permission to stream</string>
+    <string name="route_description">airplay · TheAmanAir</string>
     <string name="route_this_phone">This phone</string>
     <string name="route_this_phone_desc">stop airplay streaming</string>
     <string name="consent_notification_title">stream to %s</string>
@@ -89,13 +94,13 @@
     <string name="setup_network_text">android needs your ok before apps can look for devices on your wi-fi. without it no speakers show up.</string>
     <string name="setup_network_button">allow</string>
     <string name="setup_permissions_title">allow audio capture</string>
-    <string name="setup_permissions_text">centuryplay streams whatever your phone is playing. android needs your ok first.</string>
+    <string name="setup_permissions_text">TheAmanAir streams whatever your phone is playing. android needs your ok first.</string>
     <string name="setup_permissions_button">allow</string>
     <string name="setup_shizuku_title">one-tap setup with shizuku</string>
     <string name="setup_shizuku_text">skip every permission prompt, keep the phone silent while streaming and show track info on speakers.</string>
     <string name="setup_shizuku_button">set up</string>
     <string name="setup_shizuku_perm_title">connect shizuku</string>
-    <string name="setup_shizuku_perm_text">shizuku is running. allow centuryplay to use it to skip permission prompts.</string>
+    <string name="setup_shizuku_perm_text">shizuku is running. allow TheAmanAir to use it to skip permission prompts.</string>
     <string name="setup_shizuku_perm_button">connect</string>
     <string name="setup_listener_title">show what\'s playing</string>
     <string name="setup_listener_text">allow notification access so speakers can show the song, artist and artwork.</string>

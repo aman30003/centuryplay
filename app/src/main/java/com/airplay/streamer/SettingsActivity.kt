@@ -134,7 +134,7 @@ class SettingsActivity : AppCompatActivity() {
             if (awm.isRequestPinAppWidgetSupported) {
                 awm.requestPinAppWidget(android.content.ComponentName(this, AirPlayWidget::class.java), null, null)
             } else {
-                Toast.makeText(this, "long-press your home screen → widgets → centuryplay", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "long-press your home screen → widgets → TheAmanAir", Toast.LENGTH_LONG).show()
             }
         }
 
@@ -175,7 +175,7 @@ class SettingsActivity : AppCompatActivity() {
                 .setMessage(text)
                 .setPositiveButton("copy") { _, _ ->
                     val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("centuryplay", text))
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("TheAmanAir", text))
                 }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
@@ -186,17 +186,17 @@ class SettingsActivity : AppCompatActivity() {
         }
         action("name on speakers", { prefs.senderName }) { editSenderName() }
         action("share debug log", { "attach this to a github issue if something doesn't work" }) {
-            val header = "centuryplay ${BuildConfig.VERSION_NAME} · ${Build.MANUFACTURER} ${Build.MODEL} · android ${Build.VERSION.RELEASE} (sdk ${Build.VERSION.SDK_INT})\n" +
+            val header = "TheAmanAir ${BuildConfig.VERSION_NAME} · ${Build.MANUFACTURER} ${Build.MODEL} · android ${Build.VERSION.RELEASE} (sdk ${Build.VERSION.SDK_INT})\n" +
                 "shizuku: ${ShizukuManager.status.value} · capture pre-approved: ${ShizukuManager.projectionPreApproved(this)}\n\n"
             val text = header + LogServer.snapshot().joinToString("\n")
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "centuryplay debug log")
+                putExtra(Intent.EXTRA_SUBJECT, "TheAmanAir debug log")
                 putExtra(Intent.EXTRA_TEXT, text.takeLast(200_000))
             }, "share debug log"))
         }
         action("add speaker manually", { "for receivers that don't show up automatically (ip:port)" }) { addManualDevice() }
-        action("version", { "centuryplay ${BuildConfig.VERSION_NAME} · airplay 1 + 2 · alac" }) {}
+        action("version", { "TheAmanAir ${BuildConfig.VERSION_NAME} · airplay 1 + 2 · alac" }) {}
     }
 
     // ------------------------------------------------------------------ actions
@@ -204,7 +204,7 @@ class SettingsActivity : AppCompatActivity() {
     private fun shizukuSummary(): String = when (ShizukuManager.status.value) {
         ShizukuManager.Status.NOT_INSTALLED -> "not installed"
         ShizukuManager.Status.NOT_RUNNING -> "installed but not running — open shizuku and start it"
-        ShizukuManager.Status.NO_PERMISSION -> "running — connect centuryplay to it"
+        ShizukuManager.Status.NO_PERMISSION -> "running — connect TheAmanAir to it"
         ShizukuManager.Status.READY -> "connected and active"
     }
 

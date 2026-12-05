@@ -86,6 +86,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun refreshDiscovery() = repository.refresh()
 
+    fun setRaopAddress(identities: Set<String>, address: String?) = repository.setRaopAddress(identities, address)
+
     /** Pin a speaker to AirPlay 1 / AirPlay 2 (null = automatic); reconnects it if it's playing. */
     fun setTransportOverride(device: AirPlayDevice, transport: Transport?) {
         if (prefs.transportOverride(device.identity) == transport) return

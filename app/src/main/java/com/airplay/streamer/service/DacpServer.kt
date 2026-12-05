@@ -105,7 +105,7 @@ object DacpServer {
                 LogServer.log("DACP: rejected $path (Active-Remote=$remote)")
             }
             val status = if (ok) "204 No Content" else "403 Forbidden"
-            s.getOutputStream().write("HTTP/1.1 $status\r\nDAAP-Server: centuryplay\r\nContent-Length: 0\r\n\r\n".toByteArray())
+            s.getOutputStream().write("HTTP/1.1 $status\r\nDAAP-Server: TheAmanAir\r\nContent-Length: 0\r\n\r\n".toByteArray())
         }
     }
 }

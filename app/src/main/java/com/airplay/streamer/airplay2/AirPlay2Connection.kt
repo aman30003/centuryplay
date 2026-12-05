@@ -26,7 +26,7 @@ data class AirPlay2Response(
 class AirPlay2Connection(
     private val host: String,
     private val port: Int,
-    private val senderName: String = "centuryplay",
+    private val senderName: String = "TheAmanAir",
 ) {
     private var socket: Socket? = null
     private var output: OutputStream? = null

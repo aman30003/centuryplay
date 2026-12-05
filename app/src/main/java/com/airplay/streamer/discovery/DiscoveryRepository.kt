@@ -3,6 +3,7 @@ package com.airplay.streamer.discovery
 import android.content.Context
 import android.net.wifi.WifiManager
 import android.util.Log
+import com.airplay.streamer.util.Prefs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -64,6 +65,7 @@ class DiscoveryRepository private constructor(context: Context) {
     private var observerCount = 0
 
     private val appContext = context.applicationContext
+    private val prefs = Prefs(appContext)
     private val nsdDiscovery = NsdDiscovery(appContext)
     private var startedAt = 0L
     private var watchdog: Job? = null
@@ -222,7 +224,15 @@ class DiscoveryRepository private constructor(context: Context) {
     }
 
     private fun updateList() {
-        _devices.value = discoveredMap.values.toList()
+        _devices.value = discoveredMap.values.map { device ->
+            val address = prefs.raopAddress(device.identity)
+            if (address != null && device.raopPort != null) device.copy(raopHost = address) else device
+        }
+    }
+
+    fun setRaopAddress(identities: Set<String>, address: String?) {
+        prefs.setRaopAddress(identities, address)
+        updateList()
     }
 
     fun refresh() {

@@ -128,6 +128,13 @@ class Prefs(context: Context) {
         get() = raw.getStringSet("manual_speakers", emptySet()) ?: emptySet()
         set(v) = raw.edit().putStringSet("manual_speakers", v).apply()
 
+    fun raopAddress(identity: String): String? = raw.getString("raop_address_$identity", null)
+    fun setRaopAddress(identities: Set<String>, address: String?) {
+        val editor = raw.edit()
+        for (identity in identities) editor.putString("raop_address_$identity", address)
+        editor.apply()
+    }
+
     fun speakerVolume(identity: String): Float = raw.getFloat("vol_$identity", 0.6f)
     fun setSpeakerVolume(identity: String, v: Float) = raw.edit().putFloat("vol_$identity", v).apply()
 

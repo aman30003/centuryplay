@@ -210,9 +210,9 @@ class MainActivity : AppCompatActivity() {
     private fun showSpeakerDetails(row: SpeakerRow) {
         val d = row.device
         val info = buildString {
-            appendLine("address: ${d.host}")
+            appendLine("address: ${row.host}")
             appendLine("airplay port: ${d.port}${d.raopPort?.let { " · raop port: $it" } ?: ""}")
-            appendLine("protocol: ${row.transport.name.lowercase()}")
+            appendLine("protocol: ${(row.state?.transport ?: row.transport).name.lowercase()}")
             SpeakerAdapter.prettyModel(d.features["am"] ?: d.features["model"])?.let { appendLine("model: $it") }
             (d.features["am"] ?: d.features["model"])?.let { appendLine("model id: $it") }
             d.features["srcvers"]?.let { appendLine("source version: $it") }
@@ -252,6 +252,9 @@ class MainActivity : AppCompatActivity() {
             .setTitle(d.displayName.lowercase())
             .setView(android.widget.ScrollView(this).apply { addView(panel) })
             .setPositiveButton(R.string.ok, null)
+        if (!d.identity.startsWith("manual_") && d.raopPort != null) {
+            builder.setNegativeButton(R.string.room_address) { _, _ -> editRoomAddress(d) }
+        }
         if (d.identity.startsWith("manual_")) {
             builder.setNeutralButton(R.string.remove_speaker) { _, _ -> viewModel.removeManualSpeaker(d.identity) }
         } else if (prefs.password(d.identity) != null) {
@@ -264,6 +267,45 @@ class MainActivity : AppCompatActivity() {
             }
         }
         builder.show()
+    }
+
+    private fun editRoomAddress(device: AirPlayDevice) {
+        val input = EditText(this).apply {
+            setSingleLine()
+            inputType = InputType.TYPE_CLASS_PHONE
+            hint = getString(R.string.room_address_hint)
+            setText(prefs.raopAddress(device.identity))
+        }
+        val rooms = viewModel.uiState.value.rows.map { it.device }.filter(device::sharesRaopInterface)
+        val applyToRooms = android.widget.CheckBox(this).apply {
+            text = getString(R.string.room_address_group, rooms.size)
+            visibility = if (rooms.size > 1) View.VISIBLE else View.GONE
+        }
+        fun targets() = if (applyToRooms.isChecked) rooms.map { it.identity }.toSet() else setOf(device.identity)
+        val panel = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(dp(24), dp(8), dp(24), 0)
+            addView(input)
+            addView(applyToRooms)
+        }
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(device.displayName)
+            .setMessage(getString(R.string.room_address_message, device.raopPort))
+            .setView(panel)
+            .setPositiveButton(android.R.string.ok, null)
+            .setNeutralButton(R.string.room_address_automatic) { _, _ -> viewModel.setRaopAddress(targets(), null) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+        dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val value = input.text.toString().trim()
+            val address = runCatching { android.net.InetAddresses.parseNumericAddress(value) }.getOrNull()
+            if (address is java.net.Inet4Address && !address.isAnyLocalAddress && !address.isMulticastAddress) {
+                viewModel.setRaopAddress(targets(), address.hostAddress)
+                dialog.dismiss()
+            } else {
+                input.error = getString(R.string.room_address_hint)
+            }
+        }
     }
 
     /** Auto / AirPlay 1 / AirPlay 2 for speakers that offer both (mainly for troubleshooting). */

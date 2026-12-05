@@ -1,4 +1,4 @@
-# centuryplay
+# TheAmanAir
 
 stream audio from your android device to airplay speakers.
 
@@ -21,7 +21,7 @@ stream audio from your android device to airplay speakers.
 
 started as a way to breathe new life into a bang & olufsen beosound century - a beautiful 1990s hi-fi system with stunning sound quality but no wireless capabilities. by adding a raspberry pi running [shairport-sync](https://github.com/mikebrady/shairport-sync), the century can now receive airplay streams.
 
-centuryplay completes the chain by letting android devices stream system audio to shairport-sync (or any airplay receiver), effectively turning a vintage b&o system into a modern wireless speaker.
+TheAmanAir completes the chain by letting android devices stream system audio to shairport-sync (or any airplay receiver), effectively turning a vintage b&o system into a modern wireless speaker.
 
 ## features
 
@@ -43,7 +43,7 @@ centuryplay completes the chain by letting android devices stream system audio t
 
 ### does it work with apple music?
 
-yes, with [shizuku](https://shizuku.rikka.app/): shizuku mode reroutes the media audio to centuryplay instead of
+yes, with [shizuku](https://shizuku.rikka.app/): shizuku mode reroutes the media audio to TheAmanAir instead of
 recording it, and that includes apps like apple music that only allow capture by the system. without shizuku, apple music
 blocks capture (android would only give 16 khz mono); most other apps (e.g. spotify, youtube music, vlc, podcast apps,
 browsers) work either way, and the app tells you when one blocks capture.
@@ -107,7 +107,7 @@ every push to master also builds a debug apk (actions → build → artifacts).
 
 ## usage
 
-1. open centuryplay and tap a speaker. that's it — tap more speakers to add them, tap again to remove.
+1. open TheAmanAir and tap a speaker. that's it — tap more speakers to add them, tap again to remove.
 2. the first time, android asks to allow audio capture (skipped entirely with shizuku).
 3. from then on you can also use the media controls' output picker, the quick settings tile, the widget or the volume buttons.
 
@@ -139,13 +139,13 @@ adb shell am broadcast -p com.airplay.streamer -a com.airplay.streamer.action.SE
 
 the broadcast must name the package (`-p com.airplay.streamer`, tasker's "package" field): android drops broadcasts that don't. home assistant companion app: `command_broadcast_intent` with `intent_package_name: com.airplay.streamer` and the action above, or `command_activity`.
 broadcasts can only start streaming when capture needs no prompt (shizuku, or the adb appops command); send the
-command as an activity (`command_activity`, `am start -a …`) and centuryplay can show the prompt itself.
+command as an activity (`command_activity`, `am start -a …`) and TheAmanAir can show the prompt itself.
 each command answers with a `com.airplay.streamer.action.RESULT` broadcast (`action`, `success`, `message`) for tasker.
 
 ### shizuku (recommended)
 
-install and start [shizuku](https://shizuku.rikka.app/), then tap "set up" on the card in centuryplay. it grants, once:
-the screen-capture approval (no more prompt), notification access (track info), battery exemption, and lets centuryplay
+install and start [shizuku](https://shizuku.rikka.app/), then tap "set up" on the card in TheAmanAir. it grants, once:
+the screen-capture approval (no more prompt), notification access (track info), battery exemption, and lets TheAmanAir
 *reroute* media audio instead of copying it — the phone speaker is bypassed and nothing shows the "casting" indicator.
 
 ## how it works
@@ -177,7 +177,7 @@ see [docs/airplay_protocol.md](docs/AIRPLAY_PROTOCOL.md) for detailed protocol d
 | receiver | protocol | status | notes |
 |----------|----------|--------|-------|
 | shairport-sync 4.x (airplay 1 build) | airplay 1 | verified | alac, metadata, multi-room |
-| shairport-sync 4.x (airplay 2 build) | airplay 1 | verified | its airplay 2 mode is ptp-only, so centuryplay uses its airplay 1 endpoint |
+| shairport-sync 4.x (airplay 2 build) | airplay 1 | verified | its airplay 2 mode is ptp-only, so TheAmanAir uses its airplay 1 endpoint |
 | macos airplay receiver | airplay 2 | connects | the mac asks to accept each new sender (15 s) |
 | airport express | airplay 1 | expected to work | |
 | homepod / apple tv (transient pairing) | airplay 2 | expected to work | pyatv-compatible path |
@@ -186,7 +186,7 @@ see [docs/airplay_protocol.md](docs/AIRPLAY_PROTOCOL.md) for detailed protocol d
 
 ## limitations
 
-- some apps block audio capture (netflix; apple music unless you use shizuku mode) — centuryplay tells you when that happens.
+- some apps block audio capture (netflix; apple music unless you use shizuku mode) — TheAmanAir tells you when that happens.
 - latency: ~0.2 s by default (adjustable 0.15–4 s; raise it if speakers drop out on busy wi-fi); use the per-speaker audio delay to line up speakers or video.
 - fairplay-only receivers can't be supported.
 

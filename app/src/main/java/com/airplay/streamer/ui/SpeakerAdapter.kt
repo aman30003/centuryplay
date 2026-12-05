@@ -15,6 +15,7 @@ import com.airplay.streamer.discovery.AirPlayDevice
 import com.airplay.streamer.engine.SpeakerState
 import com.airplay.streamer.engine.SpeakerStatus
 import com.airplay.streamer.engine.Transport
+import com.airplay.streamer.engine.hostFor
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.progressindicator.CircularProgressIndicator
@@ -27,6 +28,7 @@ data class SpeakerRow(
     val transport: Transport,
 ) {
     val supported: Boolean get() = transport != Transport.UNSUPPORTED
+    val host: String get() = (state?.transport ?: transport).hostFor(device)
     val active: Boolean get() = state != null && state.status != SpeakerStatus.FAILED
 }
 
@@ -138,7 +140,7 @@ class SpeakerAdapter(
                 Transport.AIRPLAY2 -> "airplay 2"
                 else -> "airplay"
             }
-            return listOfNotNull(prettyModel(model), kind, row.device.host).joinToString(" · ")
+            return listOfNotNull(prettyModel(model), kind, row.host).joinToString(" · ")
         }
     }
 

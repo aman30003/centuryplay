@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.withContext
 import java.net.InetAddress
+import java.net.NetworkInterface
 import javax.jmdns.JmDNS
 import javax.jmdns.ServiceEvent
 import javax.jmdns.ServiceListener
@@ -29,13 +30,19 @@ data class AirPlayDevice(
     val raopPort: Int? = null, // Port for RAOP protocol if discovered via _raop._tcp
     // Stable key shared by a device's _raop and _airplay records: the MAC in the RAOP
     // service name ("37562C433AF0@Name") or the AirPlay "deviceid" TXT, else the host.
-    val identity: String = host
+    val identity: String = host,
+    val raopHost: String? = null,
+    val raopLinkLocalAddress: String? = null,
 ) : Parcelable {
     val displayName: String
         get() = name.substringAfter("@").ifEmpty { name }
     
     val isAirPlay2: Boolean
         get() = protocolVersion == 2
+
+    fun sharesRaopInterface(other: AirPlayDevice): Boolean =
+        raopPort != null && other.raopPort != null && raopLinkLocalAddress != null &&
+            raopLinkLocalAddress == other.raopLinkLocalAddress
 }
 
 /**
@@ -81,6 +88,10 @@ class AirPlayDiscovery(
             )
             InetAddress.getByAddress(ipBytes)
         }
+        val localPrefixes = withContext(Dispatchers.IO) {
+            NetworkInterface.getByInetAddress(localAddress)?.interfaceAddresses.orEmpty()
+                .map { it.address to it.networkPrefixLength.toInt() }
+        }
 
         // Create jmDNS instance
         val jmdnsStartTime = System.currentTimeMillis()
@@ -105,7 +116,7 @@ class AirPlayDiscovery(
             }
 
             override fun serviceResolved(event: ServiceEvent) {
-                val device = parseServiceEvent(event, isRaop = false)
+                val device = parseServiceEvent(event, false, localPrefixes)
                 if (device != null) synchronized(discoveredDevices) {
                     val existingDevice = findCounterpart(device)
                     val mergedDevice = if (existingDevice != null) {
@@ -113,6 +124,7 @@ class AirPlayDiscovery(
                         // AirPlay 2's ft flags both survive (ft is needed for v2 routing).
                         device.copy(
                             raopPort = existingDevice.raopPort,
+                            raopHost = existingDevice.raopHost,
                             features = existingDevice.features + device.features,
                             identity = existingDevice.identity
                         )
@@ -142,21 +154,22 @@ class AirPlayDiscovery(
             }
 
             override fun serviceResolved(event: ServiceEvent) {
-                val device = parseServiceEvent(event, isRaop = true)
+                val device = parseServiceEvent(event, true, localPrefixes)
                 if (device != null) synchronized(discoveredDevices) {
                     val existingDevice = findCounterpart(device)
-                    if (existingDevice != null) {
+                    if (existingDevice?.isAirPlay2 == true) {
                         // Merge: keep AirPlay 2 identity and RAOP port. Union features so the
                         // RAOP TXT (et=, cn= for AirPlay 1) and the AirPlay 2 TXT (ft flags for
                         // v2 routing) are both present.
                         val mergedDevice = existingDevice.copy(
                             raopPort = device.port,
+                            raopHost = device.host,
                             features = existingDevice.features + device.features
                         )
                         discoveredDevices[mergedDevice.identity] = mergedDevice
                         trySend(DiscoveryEvent.DeviceFound(mergedDevice))
                     } else {
-                        // New RAOP-only device (AirPlay 1)
+                        // A new or refreshed RAOP-only room, including address and port changes.
                         discoveredDevices[device.identity] = device
                         trySend(DiscoveryEvent.DeviceFound(device))
                     }
@@ -185,19 +198,21 @@ class AirPlayDiscovery(
         }
     }
 
-    private fun parseServiceEvent(event: ServiceEvent, isRaop: Boolean): AirPlayDevice? {
+    private fun parseServiceEvent(
+        event: ServiceEvent,
+        isRaop: Boolean,
+        localPrefixes: List<Pair<InetAddress, Int>>,
+    ): AirPlayDevice? {
         val info = event.info ?: return null
 
         // inet4Addresses can be empty for devices with UUID hostnames (e.g. AirScreen).
         // Fall back to resolving the server hostname. Always use IPv4 — IPv6 link-local
         // addresses cause port 7000 (AirPlay 2) to be selected and RTSP connections to fail.
-        val host: String = info.inet4Addresses.firstOrNull()?.hostAddress
+        val host: String = preferredSpeakerAddress(info.inet4Addresses.toList(), localPrefixes)?.hostAddress
             ?: runCatching {
                 val server = info.server?.trimEnd('.')
                 if (server.isNullOrEmpty()) null
-                else InetAddress.getAllByName(server)
-                    ?.filterIsInstance<java.net.Inet4Address>()
-                    ?.firstOrNull()?.hostAddress
+                else preferredSpeakerAddress(InetAddress.getAllByName(server).toList(), localPrefixes)?.hostAddress
             }.getOrNull()
             ?: run {
                 Log.w(TAG, "Could not resolve IPv4 address for ${event.name} (server=${info.server})")
@@ -236,7 +251,8 @@ class AirPlayDiscovery(
             publicKey = publicKey,
             features = features,
             protocolVersion = if (isRaop) 1 else 2,
-            raopPort = if (isRaop) port else null
+            raopPort = if (isRaop) port else null,
+            raopHost = if (isRaop) host else null,
         )
     }
 

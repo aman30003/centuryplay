@@ -25,6 +25,7 @@ class StreamMediaSession(
     private val tracker: MediaInfoTracker,
     private val onVolume: (Float) -> Unit,
 ) {
+    private val appName = context.getString(com.airplay.streamer.R.string.app_name)
     private val handler = Handler(Looper.getMainLooper())
     val session = MediaSession(context, "centuryplay-stream")
     private var volumeSteps = 100 // 0..100
@@ -58,7 +59,7 @@ class StreamMediaSession(
         session.setMetadata(
             MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title)
-                .putString(MediaMetadata.METADATA_KEY_ARTIST, "centuryplay")
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, appName)
                 .build()
         )
         setPlaying(true)
@@ -68,7 +69,7 @@ class StreamMediaSession(
     fun updateMetadata(title: String?, artist: String?, album: String?, art: Bitmap?, durationMs: Long, subtitle: String) {
         val b = MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, title ?: subtitle)
-            .putString(MediaMetadata.METADATA_KEY_ARTIST, artist ?: "centuryplay")
+            .putString(MediaMetadata.METADATA_KEY_ARTIST, artist ?: appName)
             .putString(MediaMetadata.METADATA_KEY_ALBUM, album ?: subtitle)
             .putString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE, subtitle)
         if (durationMs > 0) b.putLong(MediaMetadata.METADATA_KEY_DURATION, durationMs)

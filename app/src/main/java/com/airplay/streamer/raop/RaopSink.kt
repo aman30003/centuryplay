@@ -30,8 +30,8 @@ import kotlin.random.Random
  * AirPlay 1 (RAOP) receiver: RTSP control + RTP audio/control/timing over UDP.
  *
  * - Audio: ALAC (Apple's encoder via JNI) by default, L16 when the receiver lacks ALAC
- *   (TXT `cn`) or the user prefers PCM. AES-128-CBC with an RSA-wrapped key only when the
- *   receiver doesn't accept unencrypted audio (TXT `et` without 0).
+ *   (TXT `cn`) or the user prefers PCM. Receivers that require encryption use
+ *   AES-128-CBC with an RSA-wrapped key.
  * - Timing: the receiver syncs its clock to ours via NTP-style requests on our timing port;
  *   sync packets (0xD4) map RTP time to [NtpClock] once a second, derived from the
  *   capture timeline so drift between the audio HAL and system clock is tracked.
@@ -89,7 +89,7 @@ class RaopSink(
     // Kodi's libshairplay advertises et=0,1 but only sets up its RTP receiver when ANNOUNCE
     // carries rsaaeskey/aesiv; without them it drops the connection at SETUP (issue #12).
     private val isShairplay = (txt["am"] ?: "").let { it.startsWith("Kodi") || it.startsWith("Xbmc") }
-    private val useRsa = 1 in encryptionTypes && (0 !in encryptionTypes || isShairplay)
+    private var useRsa = 1 in encryptionTypes && (0 !in encryptionTypes || isShairplay)
     private val mfiAuthUpfront = 4 in encryptionTypes && (txt["am"] ?: "").startsWith("AirPort")
     private var aesKey: ByteArray? = null
     private var aesIv: ByteArray? = null
@@ -111,27 +111,22 @@ class RaopSink(
     override fun connect(context: StreamContext) {
         this.context = context
         try {
-            rtsp.open()
-            // OPTIONS doubles as a password probe (401 here means the speaker is protected).
-            val options = rtsp.request(
-                "OPTIONS", "*", mapOf("Apple-Challenge" to Base64.getEncoder().withoutPadding().encodeToString(Random.nextBytes(16)))
-            )
-            checkAuth(options)
-            if (mfiAuthUpfront) authSetup()
+            openControlConnection()
 
             audioSocket = DatagramSocket()
             controlSocket = DatagramSocket()
             timingSocket = DatagramSocket()
             startTimingResponder()
 
-            var announce = rtsp.request("ANNOUNCE", uri(), mapOf("Content-Type" to "application/sdp"), buildSdp().toByteArray(Charsets.UTF_8))
-            if (announce.code == 403 && 4 in encryptionTypes && !mfiAuthUpfront) {
-                // Some et=4 receivers (Denon, per OwnTone raop.c) refuse ANNOUNCE until auth-setup.
-                authSetup()
-                announce = rtsp.request("ANNOUNCE", uri(), mapOf("Content-Type" to "application/sdp"), buildSdp().toByteArray(Charsets.UTF_8))
+            var offer = announce()
+            if (offer.code == 400 && useAlac && !useRsa && 1 in encryptionTypes) {
+                // Control4 ShairBridge advertises clear audio and RSA but rejects clear ALAC.
+                LogServer.d(TAG, "$displayName: retrying ANNOUNCE with encrypted ALAC")
+                useRsa = true
+                openControlConnection()
+                offer = announce()
             }
-            checkAuth(announce)
-            expectOk(announce, "ANNOUNCE")
+            expectOk(offer, "ANNOUNCE")
 
             val setup = rtsp.request(
                 "SETUP", uri(),
@@ -182,6 +177,26 @@ class RaopSink(
             closeQuietly()
             throw SinkException(SinkError.PROTOCOL, "Connection to $displayName failed: ${e.message}", e)
         }
+    }
+
+    private fun openControlConnection() {
+        rtsp.open()
+        val challenge = Base64.getEncoder().withoutPadding().encodeToString(Random.nextBytes(16))
+        checkAuth(rtsp.request("OPTIONS", "*", mapOf("Apple-Challenge" to challenge)))
+        if (mfiAuthUpfront) authSetup()
+    }
+
+    private fun announce(): RtspResponse {
+        fun sendOffer() = rtsp.request(
+            "ANNOUNCE", uri(), mapOf("Content-Type" to "application/sdp"), buildSdp().toByteArray(Charsets.UTF_8)
+        )
+        val response = sendOffer()
+        // Some et=4 receivers refuse ANNOUNCE until auth-setup.
+        if (response.code == 403 && 4 in encryptionTypes && !mfiAuthUpfront) {
+            authSetup()
+            return sendOffer()
+        }
+        return response
     }
 
     private fun checkAuth(resp: RtspResponse) {

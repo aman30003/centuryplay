@@ -39,7 +39,7 @@ data class SessionSettings(
     val latencyMs: Int = 2000,
     val preferPcm: Boolean = false,
     val preferAirPlay2: Boolean = false,
-    val senderName: String = "centuryplay",
+    val senderName: String = "TheAmanAir",
     val clockMode: ClockMode = ClockMode.AUTO,
 )
 
