@@ -5,7 +5,7 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorPrimaryContainer">
+    android:background="@drawable/bg_app">
 
     <LinearLayout
         android:id="@+id/mainContent"
@@ -13,60 +13,87 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Header -->
+        <!-- Header: mark + wordmark + live status, glass icon buttons (compact for landscape) -->
         <LinearLayout
             android:id="@+id/header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="24dp"
+            android:paddingStart="20dp"
             android:paddingTop="4dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="0dp">
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_logo_tile"
+                android:importantForAccessibility="no"
+                android:padding="6dp"
+                android:src="@drawable/ic_logo_mark" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:maxLines="1"
+                android:text="@string/app_name"
+                android:textAppearance="@style/TextAppearance.CenturyPlay.Wordmark"
+                android:textSize="24sp" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="start|center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/app_name"
-                    android:textColor="?attr/colorOnPrimaryContainer"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:layout_marginStart="16dp"
+                    android:background="@drawable/bg_status_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp">
 
-                <TextView
-                    android:id="@+id/statusText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:alpha="0.8"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="?attr/colorOnPrimaryContainer"
-                    tools:text="3 speakers nearby" />
+                    <ImageView
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/dot_live" />
+
+                    <TextView
+                        android:id="@+id/statusText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="5 speakers nearby" />
+                </LinearLayout>
             </LinearLayout>
 
             <ImageButton
                 android:id="@+id/refreshButton"
-                style="@style/Widget.Material3.Button.IconButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                style="@style/Widget.CenturyPlay.HeaderButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:contentDescription="@string/refresh_speakers"
-                android:src="@drawable/ic_refresh"
-                app:tint="?attr/colorOnPrimaryContainer" />
+                android:src="@drawable/ic_refresh" />
 
             <ImageButton
                 android:id="@+id/settingsButton"
-                style="@style/Widget.Material3.Button.IconButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                style="@style/Widget.CenturyPlay.HeaderButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
                 android:contentDescription="@string/settings"
-                android:src="@drawable/ic_settings"
-                app:tint="?attr/colorOnPrimaryContainer" />
+                android:src="@drawable/ic_settings" />
         </LinearLayout>
 
         <HorizontalScrollView
@@ -85,26 +112,18 @@
                 app:singleLine="true" />
         </HorizontalScrollView>
 
-        <!-- Wavy divider (the app's signature) -->
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="24dp"
-            android:alpha="0.6"
-            android:importantForAccessibility="no"
-            android:scaleType="fitXY"
-            android:src="@drawable/wavy_divider" />
 
         <!-- Setup / permission card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/setupCard"
-            style="@style/Widget.Material3.CardView.Filled"
+            style="@style/Widget.CenturyPlay.Card.Glass"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginVertical="8dp"
+            android:layout_marginTop="12dp"
             android:visibility="gone"
-            app:cardBackgroundColor="?attr/colorSurface"
-            app:cardCornerRadius="24dp"
+            app:cardBackgroundColor="?attr/colorPrimaryContainer"
+            app:strokeColor="#40A898FF"
             tools:visibility="visible">
 
             <LinearLayout
@@ -118,8 +137,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="?attr/colorPrimary"
-                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnPrimaryContainer"
                     tools:text="one-tap setup with shizuku" />
 
                 <TextView
@@ -127,6 +145,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="2dp"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     tools:text="skip every permission prompt" />
@@ -134,7 +153,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:gravity="end"
                     android:orientation="horizontal">
 
@@ -143,11 +162,12 @@
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/dismiss" />
+                        android:text="@string/dismiss"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <Button
                         android:id="@+id/setupButton"
-                        style="@style/Widget.Material3.Button"
+                        style="@style/Widget.CenturyPlay.Button.Primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
@@ -172,8 +192,9 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="12dp"
                 android:layout_weight="1"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:cardCornerRadius="28dp">
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp">
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -231,11 +252,14 @@
                 android:layout_height="match_parent"
                 android:layout_marginEnd="12dp"
                 android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+                app:cardBackgroundColor="@color/cp_player"
+                app:strokeColor="@color/cp_glass_stroke"
+                app:strokeWidth="1dp"
                 app:cardCornerRadius="28dp">
 
                 <LinearLayout
                     android:id="@+id/controlsContent"
+                    android:background="@drawable/bg_player"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:orientation="vertical"
@@ -261,7 +285,7 @@
                                 android:id="@+id/albumArt"
                                 android:layout_width="0dp"
                                 android:layout_height="0dp"
-                                android:background="?attr/colorSecondaryContainer"
+                                android:background="@drawable/bg_album_art"
                                 android:contentDescription="@null"
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/ic_music_note"
@@ -296,6 +320,8 @@
 
                         <com.google.android.material.progressindicator.LinearProgressIndicator
                             android:id="@+id/trackProgress"
+                            app:indicatorColor="?attr/colorOnSurface"
+                            app:trackColor="?attr/colorSurfaceVariant"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
@@ -313,7 +339,7 @@
 
                             <ImageButton
                                 android:id="@+id/prevButton"
-                                style="@style/Widget.Material3.Button.IconButton"
+                                style="@style/Widget.CenturyPlay.TransportButton"
                                 android:layout_width="64dp"
                                 android:layout_height="64dp"
                                 android:contentDescription="previous"
@@ -323,7 +349,7 @@
 
                             <ImageButton
                                 android:id="@+id/playPauseButton"
-                                style="@style/Widget.Material3.Button.IconButton.Filled"
+                                style="@style/Widget.CenturyPlay.PlayButton"
                                 android:layout_width="80dp"
                                 android:layout_height="80dp"
                                 android:layout_marginHorizontal="20dp"
@@ -334,7 +360,7 @@
 
                             <ImageButton
                                 android:id="@+id/nextButton"
-                                style="@style/Widget.Material3.Button.IconButton"
+                                style="@style/Widget.CenturyPlay.TransportButton"
                                 android:layout_width="64dp"
                                 android:layout_height="64dp"
                                 android:contentDescription="next"
@@ -391,6 +417,8 @@
 
                             <com.google.android.material.progressindicator.LinearProgressIndicator
                                 android:id="@+id/levelMeter"
+                            app:indicatorColor="?attr/colorSecondary"
+                            app:trackColor="?attr/colorSurfaceVariant"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -402,7 +430,7 @@
 
                         <ImageButton
                             android:id="@+id/timerButton"
-                            style="@style/Widget.Material3.Button.IconButton"
+                            style="@style/Widget.CenturyPlay.HeaderButton"
                             android:layout_width="48dp"
                             android:layout_height="48dp"
                             android:layout_marginEnd="4dp"
@@ -411,7 +439,7 @@
 
                         <Button
                             android:id="@+id/stopButton"
-                            style="@style/Widget.Material3.Button.TonalButton"
+                            style="@style/Widget.CenturyPlay.Button.Stop"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/stop_streaming"

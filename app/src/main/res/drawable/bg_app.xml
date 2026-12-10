@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App canvas: near-black with a soft violet glow top-left and an aqua glow top-right. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/md_background" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.1"
+                android:centerY="0.0"
+                android:endColor="#007C5CFF"
+                android:gradientRadius="110%p"
+                android:startColor="#557C5CFF"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="1.0"
+                android:centerY="0.05"
+                android:endColor="#0022D3EE"
+                android:gradientRadius="80%p"
+                android:startColor="#3022D3EE"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

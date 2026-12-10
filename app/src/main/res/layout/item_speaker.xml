@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One speaker. Glass card; when it joins the stream (SpeakerAdapter) it lifts to an accent-tinted card. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/card"
-    style="@style/Widget.Material3.CardView.Filled"
+    style="@style/Widget.CenturyPlay.Card.Glass"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    app:cardCornerRadius="24dp">
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="5dp"
+    app:rippleColor="#14FFFFFF">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="16dp"
+        android:paddingHorizontal="14dp"
         android:paddingVertical="14dp">
 
         <LinearLayout
@@ -24,8 +26,8 @@
 
             <FrameLayout
                 android:id="@+id/iconFrame"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
                 android:background="@drawable/speaker_icon_bg_expressive">
 
                 <ImageView
@@ -33,15 +35,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
-                    android:padding="12dp"
+                    android:padding="14dp"
                     android:src="@drawable/ic_speaker"
-                    app:tint="?attr/colorOnPrimaryContainer" />
+                    app:tint="@color/speaker_icon_tint" />
             </FrameLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -52,13 +54,14 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurface"
                     tools:text="living room" />
 
                 <TextView
                     android:id="@+id/speakerSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="3dp"
                     android:ellipsize="end"
                     android:maxLines="2"
                     android:textAppearance="?attr/textAppearanceBodySmall"
@@ -67,8 +70,8 @@
             </LinearLayout>
 
             <FrameLayout
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:layout_marginStart="8dp">
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
@@ -78,13 +81,14 @@
                     android:layout_gravity="center"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorSize="24dp"
-                    app:trackThickness="3dp" />
+                    app:indicatorColor="?attr/colorSecondary"
+                    app:indicatorSize="22dp"
+                    app:trackThickness="2.5dp" />
 
                 <ImageView
                     android:id="@+id/speakerStateIcon"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:contentDescription="@null"
                     android:visibility="gone"
@@ -96,16 +100,16 @@
             android:id="@+id/volumeRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:visibility="gone"
             tools:visibility="visible">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginStart="14dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="17dp"
                 android:contentDescription="@string/volume"
                 android:src="@drawable/ic_volume_down"
                 app:tint="?attr/colorOnSurfaceVariant" />
@@ -114,6 +118,7 @@
                 android:id="@+id/speakerVolume"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
                 android:layout_weight="1"
                 android:contentDescription="@string/volume"
                 android:valueFrom="0"

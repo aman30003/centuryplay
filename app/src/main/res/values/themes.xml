@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Material Design 3 Expressive Theme with Dynamic Colors -->
-    <style name="Theme.AirPlayStreamer" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Dynamic colors will be applied automatically on Android 12+ -->
-        <!-- These are fallback colors for older devices -->
+    <!--
+        centuryplay theme: always dark, fixed brand palette (no wallpaper-derived dynamic color),
+        glassy surfaces, soft large radii and a violet-to-aqua accent.
+    -->
+    <style name="Theme.AirPlayStreamer" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/md_primary</item>
         <item name="colorOnPrimary">@color/md_on_primary</item>
         <item name="colorPrimaryContainer">@color/md_primary_container</item>
@@ -12,68 +13,55 @@
         <item name="colorOnSecondary">@color/md_on_secondary</item>
         <item name="colorSecondaryContainer">@color/md_secondary_container</item>
         <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
         <item name="colorSurface">@color/md_surface</item>
         <item name="colorOnSurface">@color/md_on_surface</item>
         <item name="colorSurfaceVariant">@color/md_surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/md_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/md_surface_container</item>
         <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
-        <item name="android:colorBackground">@color/md_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+        <item name="colorErrorContainer">@color/md_error_container</item>
+        <item name="colorOnErrorContainer">@color/md_on_error_container</item>
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="android:windowBackground">@color/md_background</item>
 
-        <!-- Edge-to-edge: Translucent status bar (visible icons) -->
+        <!-- Edge-to-edge, light system bar icons on the dark canvas -->
         <item name="android:statusBarColor">@color/status_bar_scrim</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
-        
-        <!-- Expressive shapes - larger corner radii -->
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- Shapes -->
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.AirPlay.SmallComponent</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.AirPlay.MediumComponent</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.AirPlay.LargeComponent</item>
-    </style>
-    
-    <!-- Expressive Shape Styles -->
-    <style name="ShapeAppearance.AirPlay.SmallComponent" parent="ShapeAppearance.Material3.SmallComponent">
-        <item name="cornerSize">12dp</item>
-    </style>
-    
-    <style name="ShapeAppearance.AirPlay.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
-        <item name="cornerSize">20dp</item>
-    </style>
-    
-    <style name="ShapeAppearance.AirPlay.LargeComponent" parent="ShapeAppearance.Material3.LargeComponent">
-        <item name="cornerSize">28dp</item>
-    </style>
-    
-    <style name="ShapeAppearance.AirPlay.TopSheet" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSizeTopLeft">28dp</item>
-        <item name="cornerSizeTopRight">28dp</item>
-        <item name="cornerSizeBottomLeft">0dp</item>
-        <item name="cornerSizeBottomRight">0dp</item>
+
+        <!-- Type: tighter, heavier titles -->
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.CenturyPlay.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.CenturyPlay.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.CenturyPlay.TitleMedium</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.CenturyPlay.LabelLarge</item>
+
+        <item name="materialSwitchStyle">@style/Widget.CenturyPlay.Switch</item>
+        <item name="sliderStyle">@style/Widget.CenturyPlay.Slider</item>
+        <item name="chipStyle">@style/Widget.CenturyPlay.Chip</item>
+        <item name="toolbarStyle">@style/Widget.CenturyPlay.Toolbar</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.CenturyPlay.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.CenturyPlay.BottomSheet</item>
     </style>
 
-    <!-- Expressive Button Style -->
-    <style name="Widget.AirPlay.Button.Expressive" parent="Widget.Material3.Button">
-        <item name="cornerRadius">28dp</item>
-        <item name="android:minHeight">56dp</item>
-    </style>
-    
-    <!-- Expressive Card Style -->
-    <style name="Widget.AirPlay.Card.Expressive" parent="Widget.Material3.CardView.Filled">
-        <item name="cardCornerRadius">24dp</item>
-        <item name="cardElevation">0dp</item>
-    </style>
-    
-    <!-- Dynamic Color Theme for Android 12+ -->
-    <style name="Theme.AirPlayStreamer.Dynamic" parent="Theme.Material3.DynamicColors.DayNight">
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
-        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.AirPlay.SmallComponent</item>
-        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.AirPlay.MediumComponent</item>
-        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.AirPlay.LargeComponent</item>
-    </style>
+    <!-- Kept for compatibility: identical to the main theme now that color is brand-fixed. -->
+    <style name="Theme.AirPlayStreamer.Dynamic" parent="Theme.AirPlayStreamer" />
 
-    <style name="Theme.AirPlayStreamer.Dialog" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.AirPlayStreamer.Dialog" parent="Theme.AirPlayStreamer">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowIsFloating">false</item>
@@ -83,7 +71,7 @@
     </style>
 
     <!-- Invisible trampoline (permission/consent flows) -->
-    <style name="Theme.AirPlayStreamer.Transparent" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.AirPlayStreamer.Transparent" parent="Theme.AirPlayStreamer">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>
@@ -92,4 +80,158 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
+
+    <style name="ThemeOverlay.CenturyPlay.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/md_surface_container_high</item>
+    </style>
+
+    <style name="ThemeOverlay.CenturyPlay.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="colorSurfaceContainerLow">@color/md_surface_container_high</item>
+    </style>
+
+    <!-- Shapes -->
+    <style name="ShapeAppearance.AirPlay.SmallComponent" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="ShapeAppearance.AirPlay.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="ShapeAppearance.AirPlay.LargeComponent" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="ShapeAppearance.AirPlay.TopSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">32dp</item>
+        <item name="cornerSizeTopRight">32dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- Type -->
+    <style name="TextAppearance.CenturyPlay.Wordmark" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:textColor">@color/md_on_surface</item>
+    </style>
+
+    <style name="TextAppearance.CenturyPlay.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.CenturyPlay.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.CenturyPlay.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.CenturyPlay.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- Small all-caps section label ("speakers", "streaming", ...) -->
+    <style name="TextAppearance.CenturyPlay.Overline" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/md_on_surface_variant</item>
+    </style>
+
+    <!-- Widgets -->
+    <style name="Widget.CenturyPlay.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.CenturyPlay.TitleLarge</item>
+    </style>
+
+    <style name="Widget.CenturyPlay.Chip" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/cp_glass</item>
+        <item name="chipStrokeColor">@color/cp_glass_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipIconTint">@color/md_secondary</item>
+        <item name="android:textColor">@color/md_on_surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.CenturyPlay.Pill</item>
+    </style>
+
+    <style name="ShapeAppearance.CenturyPlay.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Widget.CenturyPlay.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/switch_track</item>
+        <item name="thumbTint">@color/switch_thumb</item>
+        <item name="trackDecorationTint">@color/switch_track_decoration</item>
+    </style>
+
+    <style name="Widget.CenturyPlay.Slider" parent="Widget.Material3.Slider">
+        <item name="trackColorActive">@color/md_primary</item>
+        <item name="trackColorInactive">@color/md_surface_variant</item>
+        <item name="thumbColor">@color/md_on_surface</item>
+        <item name="haloColor">@color/cp_glass_stroke</item>
+        <item name="trackHeight">6dp</item>
+        <item name="thumbRadius">9dp</item>
+        <item name="tickVisible">false</item>
+    </style>
+
+    <!-- Round glassy icon button for the header -->
+    <style name="Widget.CenturyPlay.HeaderButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">@drawable/bg_header_button</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">@color/md_on_surface</item>
+    </style>
+
+    <!-- Gradient play/pause disc -->
+    <style name="Widget.CenturyPlay.PlayButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">@drawable/bg_play_button</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">@android:color/white</item>
+    </style>
+
+    <style name="Widget.CenturyPlay.TransportButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">@color/md_on_surface</item>
+    </style>
+
+    <style name="Widget.CenturyPlay.Button.Stop" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/md_error_container</item>
+        <item name="android:textColor">@color/md_on_error_container</item>
+        <item name="iconTint">@color/md_on_error_container</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Widget.CenturyPlay.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/md_primary</item>
+        <item name="android:textColor">@color/md_on_primary</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Widget.CenturyPlay.Card.Glass" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/md_surface_container</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/cp_glass_stroke</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- Kept: referenced by older code paths. -->
+    <style name="Widget.AirPlay.Button.Expressive" parent="Widget.CenturyPlay.Button.Primary">
+        <item name="android:minHeight">56dp</item>
+    </style>
+
+    <style name="Widget.AirPlay.Card.Expressive" parent="Widget.CenturyPlay.Card.Glass" />
 </resources>
