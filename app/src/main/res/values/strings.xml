@@ -125,4 +125,5 @@
     <string name="tile_label">airplay</string>
     <string name="tile_disconnected">tap to stream</string>
     <string name="select_speaker">play on</string>
+    <string name="speakers_section">speakers</string>
 </resources>

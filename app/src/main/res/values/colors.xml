@@ -1,19 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Fallback palette (Material 3, blue seed) for devices without dynamic color. -->
-    <color name="md_primary">#FF36618E</color>
-    <color name="md_on_primary">#FFFFFFFF</color>
-    <color name="md_primary_container">#FFD1E4FF</color>
-    <color name="md_on_primary_container">#FF001D36</color>
-    <color name="md_secondary">#FF535F70</color>
-    <color name="md_on_secondary">#FFFFFFFF</color>
-    <color name="md_secondary_container">#FFD7E3F7</color>
-    <color name="md_on_secondary_container">#FF101C2B</color>
-    <color name="md_surface">#FFF8F9FF</color>
-    <color name="md_on_surface">#FF191C20</color>
-    <color name="md_surface_variant">#FFDFE2EB</color>
-    <color name="md_on_surface_variant">#FF43474E</color>
-    <color name="md_surface_container_high">#FFE7E8EE</color>
+    <!--
+        centuryplay "midnight" palette. The app is always dark: a near-black canvas,
+        glassy cards and one violet-to-aqua accent gradient (also used by the launcher icon).
+    -->
+    <color name="cp_accent_start">#FF7C5CFF</color>  <!-- violet -->
+    <color name="cp_accent_end">#FF22D3EE</color>    <!-- aqua -->
+    <color name="cp_glow">#4D6A4DFF</color>          <!-- background glow -->
+
+    <color name="md_primary">#FFA898FF</color>
+    <color name="md_on_primary">#FF1A1240</color>
+    <color name="md_primary_container">#FF2A2356</color>
+    <color name="md_on_primary_container">#FFE6E0FF</color>
+    <color name="md_secondary">#FF5CE1E6</color>
+    <color name="md_on_secondary">#FF00363A</color>
+    <color name="md_secondary_container">#FF16323D</color>
+    <color name="md_on_secondary_container">#FFC9F7FA</color>
+    <color name="md_tertiary">#FFFF8FC7</color>
+    <color name="md_on_tertiary">#FF4A0E2E</color>
+    <color name="md_background">#FF08090F</color>
+    <color name="md_surface">#FF0E1018</color>
+    <color name="md_on_surface">#FFEEF0F8</color>
+    <color name="md_surface_variant">#FF2A2F42</color>
+    <color name="md_on_surface_variant">#FF9CA3BC</color>
+    <color name="md_surface_container_lowest">#FF07080D</color>
+    <color name="md_surface_container_low">#FF12141E</color>
+    <color name="md_surface_container">#FF161925</color>
+    <color name="md_surface_container_high">#FF1B1F2D</color>
+    <color name="md_surface_container_highest">#FF242939</color>
+    <color name="md_outline">#FF3C4258</color>
+    <color name="md_outline_variant">#1FFFFFFF</color>
+    <color name="md_error">#FFFF6B81</color>
+    <color name="md_on_error">#FF4A0013</color>
+    <color name="md_error_container">#FF3A1822</color>
+    <color name="md_on_error_container">#FFFFB3BF</color>
+
+    <color name="cp_glass">#0FFFFFFF</color>
+    <color name="cp_glass_stroke">#1AFFFFFF</color>
+    <color name="cp_player">#FF141626</color>
+
     <color name="black">#FF000000</color>
     <color name="status_bar_scrim">#00000000</color>
 </resources>

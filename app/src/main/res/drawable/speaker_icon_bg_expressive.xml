@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Expressive speaker icon background with dynamic colors -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="?attr/colorPrimaryContainer"/>
-</shape>
+<!-- Speaker tile: gradient squircle when the speaker is in the stream, glass otherwise. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:endColor="@color/cp_accent_end"
+                android:startColor="@color/cp_accent_start" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/md_surface_container_highest" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</selector>

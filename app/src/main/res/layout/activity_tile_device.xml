@@ -15,7 +15,9 @@
         app:cardCornerRadius="28dp"
         app:cardElevation="8dp"
         app:strokeWidth="0dp"
-        app:cardBackgroundColor="?attr/colorSurface">
+        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+        app:strokeColor="@color/cp_glass_stroke"
+        app:strokeWidth="1dp">
 
         <LinearLayout
             android:layout_width="match_parent"

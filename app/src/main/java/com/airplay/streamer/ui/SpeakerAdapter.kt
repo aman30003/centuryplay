@@ -7,6 +7,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -86,13 +88,16 @@ class SpeakerAdapter(
             val st = row.state
             val active = row.active
             val primary = MaterialColors.getColor(itemView, com.google.android.material.R.attr.colorPrimary)
-            card.strokeWidth = if (active) (2 * ctx.resources.displayMetrics.density).toInt() else 0
-            card.strokeColor = primary
+            val density = ctx.resources.displayMetrics.density
+            // Glass card at rest; accent-tinted with a brighter edge while it is part of the stream.
+            card.strokeWidth = ((if (active) 1.5f else 1f) * density).toInt()
+            card.strokeColor = if (active) ColorUtils.setAlphaComponent(primary, 0x99)
+            else ContextCompat.getColor(ctx, R.color.cp_glass_stroke)
             card.setCardBackgroundColor(
                 MaterialColors.getColor(
                     itemView,
-                    if (active) com.google.android.material.R.attr.colorSecondaryContainer
-                    else com.google.android.material.R.attr.colorSurfaceContainerHigh
+                    if (active) com.google.android.material.R.attr.colorPrimaryContainer
+                    else com.google.android.material.R.attr.colorSurfaceContainer
                 )
             )
             itemView.alpha = if (row.supported) 1f else 0.5f

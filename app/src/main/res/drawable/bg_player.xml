@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player dock: deep indigo with a faint accent wash from the top-left. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/cp_player" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="#0A22D3EE"
+                android:endColor="#0022D3EE"
+                android:startColor="#337C5CFF" />
+        </shape>
+    </item>
+</layer-list>

@@ -31,7 +31,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/app_name"
-            android:textColor="#FFD0E4FF"
+            android:textColor="#FFEEF0F8"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="#B3D0E4FF"
+            android:textColor="#B39CA3BC"
             android:textSize="12sp" />
     </LinearLayout>
 

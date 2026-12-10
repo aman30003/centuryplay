@@ -1,5 +1,6 @@
 package com.airplay.streamer
 
+import android.graphics.Color
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -12,8 +13,10 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -24,7 +27,6 @@ import com.airplay.streamer.shizuku.ShizukuManager
 import com.airplay.streamer.util.LogServer
 import com.airplay.streamer.util.Prefs
 import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -44,9 +46,9 @@ class SettingsActivity : AppCompatActivity() {
     private val refreshers = mutableListOf<() -> Unit>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        DynamicColors.applyToActivityIfAvailable(this)
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The app is always dark: keep light system-bar icons even when the system is in light mode.
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         setContentView(R.layout.activity_settings)
         prefs = Prefs(this)
         container = findViewById(R.id.settingsContainer)
@@ -220,7 +222,8 @@ class SettingsActivity : AppCompatActivity() {
         val card = com.google.android.material.card.MaterialCardView(this).apply {
             radius = dp(24).toFloat()
             cardElevation = 0f
-            strokeWidth = 0
+            strokeWidth = dp(1)
+            strokeColor = 0x40A898FF
             setCardBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimaryContainer))
         }
         val onCard = MaterialColors.getColor(card, com.google.android.material.R.attr.colorOnPrimaryContainer)
@@ -343,19 +346,36 @@ class SettingsActivity : AppCompatActivity() {
 
     // ------------------------------------------------------------------ row builders
 
+    /** Rows after a section header go into that section's glass card. */
+    private var group: LinearLayout? = null
+    private fun target(): LinearLayout = group ?: container
+
     private fun section(title: String) {
         container.addView(TextView(this).apply {
             text = title
-            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
+            setTextAppearance(R.style.TextAppearance_CenturyPlay_Overline)
             setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimary))
-            setPadding(dp(24), dp(24), dp(24), dp(8))
+            setPadding(dp(28), dp(24), dp(24), dp(10))
         })
+        val card = com.google.android.material.card.MaterialCardView(this).apply {
+            radius = dp(24).toFloat()
+            cardElevation = 0f
+            strokeWidth = dp(1)
+            strokeColor = ContextCompat.getColor(context, R.color.cp_glass_stroke)
+            setCardBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurfaceContainer))
+        }
+        val inner = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(4), 0, dp(4)) }
+        card.addView(inner)
+        container.addView(card, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+            setMargins(dp(16), 0, dp(16), 0)
+        })
+        group = inner
     }
 
     private fun row(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(24), dp(14), dp(20), dp(14))
+        setPadding(dp(20), dp(14), dp(16), dp(14))
         val ripple = android.util.TypedValue()
         context.theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
         setBackgroundResource(ripple.resourceId)
@@ -366,6 +386,7 @@ class SettingsActivity : AppCompatActivity() {
         col.addView(TextView(this).apply {
             text = title
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
+            setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface))
         })
         val sum = TextView(this).apply {
             text = summary
@@ -383,7 +404,7 @@ class SettingsActivity : AppCompatActivity() {
         val sw = MaterialSwitch(this).apply { isChecked = value; setOnCheckedChangeListener { _, c -> onChange(c) } }
         r.addView(sw)
         r.setOnClickListener { sw.toggle() }
-        container.addView(r)
+        target().addView(r)
     }
 
     private fun action(title: String, summary: () -> String, onClick: () -> Unit) {
@@ -391,7 +412,7 @@ class SettingsActivity : AppCompatActivity() {
         val sum = texts(r, title, summary())
         refreshers += { sum.text = summary() }
         r.setOnClickListener { onClick() }
-        container.addView(r)
+        target().addView(r)
     }
 
     private fun slider(
@@ -400,7 +421,7 @@ class SettingsActivity : AppCompatActivity() {
     ) {
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(24), dp(14), dp(20), dp(4))
+            setPadding(dp(20), dp(14), dp(16), dp(4))
         }
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         texts(head, title, summary)
@@ -420,7 +441,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         valueText.text = label(sl.value)
         col.addView(sl)
-        container.addView(col)
+        target().addView(col)
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
